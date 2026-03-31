@@ -1,6 +1,6 @@
 <?php
-
 declare(strict_types=1);
+session_start();
 
 require_once 'DB.php';
 require_once 'VO/UsernameVO.php';
@@ -48,7 +48,13 @@ if (isset($_POST['action']) && $_POST['action'] === 'login') {
     $utente = $repo->login($_POST['emailOrUsername'], $_POST['password']);
 
     if ($utente) {
-        $message = "Login riuscito! Benvenuto " . $utente->username();
+        session_regenerate_id(true);
+
+        $_SESSION['user_id'] = $utente->id();
+        $_SESSION['username'] = $utente->username();
+        $_SESSION['email'] = $utente->email();
+
+        $message = "Login riuscito! Benvenuto " . $_SESSION['username'];
     } else {
         $message = "Credenziali errate";
     }
@@ -59,190 +65,61 @@ if (isset($_POST['action']) && $_POST['action'] === 'login') {
 <html lang="it">
 <head>
 <meta charset="UTF-8">
-<title>Higher or Lower</title>
+<title>Epstein Higher or Lower</title>
 
-<style>
-* { box-sizing: border-box; }
+<!-- COLLEGAMENTO AL CSS ESTERNO -->
+<link rel="stylesheet" href="style.css">
 
-body {
-    margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #0f172a, #020617);
-    color: white;
-}
-
-/* NAVBAR */
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    padding: 20px 40px;
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(10px);
-}
-
-.login-btn {
-    background: linear-gradient(135deg, #6366f1, #8b5cf6);
-    border: none;
-    padding: 10px 18px;
-    border-radius: 25px;
-    color: white;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.login-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 0 15px #8b5cf6;
-}
-
-/* CENTER */
-.container {
-    text-align: center;
-    margin-top: 50px;
-}
-
-.cards {
-    display: flex;
-    justify-content: center;
-    gap: 80px;
-    margin-top: 60px;
-}
-
-.card {
-    width: 240px;
-    height: 280px;
-    border-radius: 25px;
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(10px);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-10px) scale(1.05);
-    box-shadow: 0 0 25px rgba(139,92,246,0.6);
-}
-
-.inner-box {
-    width: 150px;
-    height: 110px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 15px;
-}
-
-.vs {
-    font-size: 32px;
-    opacity: 0.7;
-}
-
-/* MODAL */
-.modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.7);
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    opacity: 0;
-    pointer-events: none;
-    transition: 0.3s;
-}
-
-.modal.active {
-    opacity: 1;
-    pointer-events: all;
-}
-
-.modal-content {
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(20px);
-    padding: 30px;
-    border-radius: 20px;
-    width: 320px;
-    transform: scale(0.8);
-    transition: 0.3s;
-}
-
-.modal.active .modal-content {
-    transform: scale(1);
-}
-
-.modal input {
-    width: 100%;
-    padding: 10px;
-    margin: 10px 0;
-    border-radius: 8px;
-    border: none;
-}
-
-.modal button {
-    width: 100%;
-    padding: 10px;
-    border: none;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #6366f1, #8b5cf6);
-    color: white;
-    cursor: pointer;
-}
-
-.close {
-    float: right;
-    cursor: pointer;
-}
-
-.switch {
-    margin-top: 10px;
-    font-size: 14px;
-}
-
-.switch span {
-    color: #a78bfa;
-    cursor: pointer;
-}
-
-.message {
-    margin-top: 20px;
-    color: #facc15;
-}
-</style>
 </head>
 
 <body>
 
+<!-- NAVBAR -->
 <div class="navbar">
-    <h2>Higher or Lower</h2>
-    <button class="login-btn" onclick="openModal()">Login</button>
-</div>
+    <h2>Epstein higher or lower!</h2>
 
-<div class="container">
-    <p>Indovina chi appare più volte negli Epstein files</p>
+    <div class="nav-right">
+        <span class="nav-link">Quiz Giornaliero</span>
+        <span class="nav-link">Leaderboard</span>
 
-    <div class="cards">
-        <div class="card" onclick="clickCard('left')">
-            <div class="inner-box"></div>
-        </div>
-
-        <div class="vs">VS</div>
-
-        <div class="card" onclick="clickCard('right')">
-            <div class="inner-box"></div>
-        </div>
-    </div>
-
-    <div class="message">
-        <?= htmlspecialchars($message) ?>
+        <?php if (!isset($_SESSION['user_id'])): ?>
+            <span class="nav-link" onclick="openModal()">Login</span>
+        <?php else: ?>
+            <span class="nav-link"><?= htmlspecialchars($_SESSION['username']) ?></span>
+            <a href="logout.php" class="nav-link">Logout</a>
+        <?php endif; ?>
     </div>
 </div>
 
-<!-- MODAL -->
+<!-- TITOLO E SOTTOTITOLO -->
+<h1 class="title">Epstein higher or lower!</h1>
+<p class="subtitle">Indovina chi appare più volte negli Epstein files</p>
+
+<!-- SCORE -->
+<div class="score-bar">
+    <div>Score: 0</div>
+    <div>Record: 0</div>
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+    <div class="card" onclick="clickCard('left')">
+        <div class="inner-box"></div>
+    </div>
+
+    <div class="vs">VS</div>
+
+    <div class="card" onclick="clickCard('right')">
+        <div class="inner-box"></div>
+    </div>
+</div>
+
+<!-- MESSAGGI -->
+<div class="message">
+    <?= htmlspecialchars($message) ?>
+</div>
+
+<!-- MODAL LOGIN/REGISTER -->
 <div class="modal" id="modal">
     <div class="modal-content">
 
@@ -305,7 +182,6 @@ function clickCard(side) {
     alert("Hai scelto: " + side);
 }
 
-// chiudi clic fuori
 window.onclick = function(e) {
     const modal = document.getElementById("modal");
     if (e.target === modal) closeModal();
