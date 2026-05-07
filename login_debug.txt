@@ -1,0 +1,78 @@
+POST:
+Array
+(
+    [emailOrUsername] => admin
+    [password] => Password1
+)
+POST:
+Array
+(
+    [emailOrUsername] => admin
+    [password] => Password1
+)
+POST:
+Array
+(
+    [emailOrUsername] => admin
+    [password] => Password1
+)
+RESULT:
+Utente Object
+(
+    [id:Utente:private] => 1
+    [username:Utente:private] => admin
+    [email:Utente:private] => admin@gmail.com
+    [password:Utente:private] => $2y$10$MugYuzF1zE9uPJwnRgOq0u/CPKMzdbXxnOKyFQjyHWsPeAG4.IxAu
+    [record:Utente:private] => 0
+)
+POST:
+Array
+(
+    [emailOrUsername] => admin
+    [password] => asasasa
+)
+RESULT:
+POST:
+Array
+(
+    [emailOrUsername] => aa
+    [password] => aa
+)
+RESULT:
+POST:
+Array
+(
+    [emailOrUsername] => admin
+    [password] => Password1
+)
+RESULT:
+Utente Object
+(
+    [id:Utente:private] => 1
+    [username:Utente:private] => admin
+    [email:Utente:private] => admin@gmail.com
+    [password:Utente:private] => $2y$10$MugYuzF1zE9uPJwnRgOq0u/CPKMzdbXxnOKyFQjyHWsPeAG4.IxAu
+    [record:Utente:private] => 0
+)
+POST:
+Array
+(
+    [emailOrUsername] => admin
+    [password] => 123
+)
+RESULT:
+POST:
+Array
+(
+    [emailOrUsername] => admin
+    [password] => Password1
+)
+RESULT:
+Utente Object
+(
+    [id:Utente:private] => 1
+    [username:Utente:private] => admin
+    [email:Utente:private] => admin@gmail.com
+    [password:Utente:private] => $2y$10$MugYuzF1zE9uPJwnRgOq0u/CPKMzdbXxnOKyFQjyHWsPeAG4.IxAu
+    [record:Utente:private] => 0
+)

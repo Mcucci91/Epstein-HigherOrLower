@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../Entity/Utente.php';
+
 final class UtenteRepo
 {
     private PDO $pdo;
@@ -30,7 +32,7 @@ final class UtenteRepo
             ':record' => $utenteVO->record(),
         ]);
 
-        $id = (int)$this->pdo->lastInsertId();
+        $id = (int) $this->pdo->lastInsertId();
 
         // Ritorna l'entity completa
         return new Utente(
@@ -65,11 +67,11 @@ final class UtenteRepo
 
         // Ritorna l'entity completa
         return new Utente(
-            (int)$row['ID'],
+            (int) $row['ID'],
             $row['username'],
             $row['mail'],
             $row['password'],
-            (int)$row['record']
+            (int) $row['record']
         );
     }
 
@@ -80,7 +82,7 @@ final class UtenteRepo
     {
         $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM utenti WHERE mail = :email");
         $stmt->execute([':email' => $email]);
-        return (int)$stmt->fetchColumn() > 0;
+        return (int) $stmt->fetchColumn() > 0;
     }
 
     /**
@@ -90,6 +92,23 @@ final class UtenteRepo
     {
         $stmt = $this->pdo->prepare("SELECT COUNT(*) FROM utenti WHERE username = :username");
         $stmt->execute([':username' => $username]);
-        return (int)$stmt->fetchColumn() > 0;
+        return (int) $stmt->fetchColumn() > 0;
     }
+
+    public function getRecord($userId)
+    {
+        $stmt = $this->pdo->prepare("SELECT record FROM utenti WHERE id = ?");
+        $stmt->execute([$userId]);
+        $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        return $row ? intval($row['record']) : 0;
+    }
+
+    public function updateRecord($userId, $newRecord)
+    {
+        $stmt = $this->pdo->prepare("UPDATE utenti SET record = ? WHERE id = ?");
+        $stmt->execute([$newRecord, $userId]);
+    }
+
 }
+
