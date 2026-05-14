@@ -106,9 +106,14 @@ final class UtenteRepo
 
     public function updateRecord($userId, $newRecord)
     {
-        $stmt = $this->pdo->prepare("UPDATE utenti SET record = ? WHERE id = ?");
+        $stmt = $this->pdo->prepare("
+        UPDATE utenti 
+        SET record = ?, data_record = NOW()
+        WHERE id = ?
+    ");
         $stmt->execute([$newRecord, $userId]);
     }
+
 
 }
 

@@ -53,9 +53,13 @@ function showToast(message, isError = false) {
 
 /* GAME LOGIC */
 let score = 0;
+const isLoggedIn = document.body.dataset.loggedIn === "1";
+let hasShownNoLoginWarning = sessionStorage.getItem("nologinWarningShown") === "1";
 
 function showNoLogin() {
     document.getElementById("nologinModal").classList.add("active");
+    hasShownNoLoginWarning = true;
+    sessionStorage.setItem("nologinWarningShown", "1");
 }
 
 function closeNoLogin() {
@@ -63,6 +67,11 @@ function closeNoLogin() {
 }
 
 function clickCard(side) {
+    if (!isLoggedIn && !hasShownNoLoginWarning) {
+        showNoLogin();
+        return;
+    }
+
     const cards = document.querySelectorAll(".card:not(.vs)");
     const leftCard = cards[0];
     const rightCard = cards[1];

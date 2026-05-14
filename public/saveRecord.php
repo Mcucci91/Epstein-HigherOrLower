@@ -11,7 +11,8 @@ $score = intval($_GET['score']);
 $currentRecord = $repo->getRecord($userId);
 
 if ($score > $currentRecord) {
-    $repo->updateRecord($userId, $score);
+    $repo->updateRecord($userId, $score); // Ora salva anche la data
 }
 
 echo "OK";
+
